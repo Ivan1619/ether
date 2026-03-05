@@ -1,0 +1,118 @@
+import { useEffect, useRef, useState } from "react";
+import { createLogoIntroAnimation } from "../animations/siteAnimations";
+
+export default function LogoIntro({ onComplete }) {
+  const overlayRef = useRef(null);
+  const panelRef = useRef(null);
+  const vectorHost1Ref = useRef(null);
+  const vectorHost1ClippedRef = useRef(null);
+  const vectorHost2Ref = useRef(null);
+  const vectorHost3Ref = useRef(null);
+  const vectorHostFinalRef = useRef(null);
+  const [svgs, setSvgs] = useState({
+    part1: "",
+    part1Clipped: "",
+    part2: "",
+    part3: "",
+    final: "",
+  });
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+
+    Promise.all([
+      fetch("/ether-logo-1.svg").then((r) => r.ok ? r.text() : Promise.reject()),
+      fetch("/ether-logo-clipped.svg").then((r) => r.ok ? r.text() : Promise.reject()),
+      fetch("/ether-logo-2.svg").then((r) => r.ok ? r.text() : Promise.reject()),
+      fetch("/ether-logo-3.svg").then((r) => r.ok ? r.text() : Promise.reject()),
+      fetch("/ether-logo.svg").then((r) => r.ok ? r.text() : Promise.reject()),
+    ])
+      .then(([part1, part1Clipped, part2, part3, final]) => {
+        if (mounted) {
+          setSvgs({ part1, part1Clipped, part2, part3, final });
+        }
+      })
+      .catch(() => {
+        if (mounted) {
+          setLoadFailed(true);
+        }
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (loadFailed) {
+      console.error("Missing logo SVG files. Ensure all ether-logo-*.svg files exist.");
+      onComplete?.();
+      return undefined;
+    }
+
+    if (!svgs.part1 || !svgs.part1Clipped || !svgs.part2 || !svgs.part3 || !svgs.final) {
+      return undefined;
+    }
+
+    const cleanup = createLogoIntroAnimation({
+      overlay: overlayRef.current,
+      panel: panelRef.current,
+      host1: vectorHost1Ref.current,
+      host1Clipped: vectorHost1ClippedRef.current,
+      host2: vectorHost2Ref.current,
+      host3: vectorHost3Ref.current,
+      hostFinal: vectorHostFinalRef.current,
+      onComplete,
+    });
+
+    if (!cleanup) {
+      onComplete?.();
+      return undefined;
+    }
+
+    return cleanup;
+  }, [svgs, loadFailed, onComplete]);
+
+  return (
+    <div
+      className="logo-intro"
+      ref={overlayRef}
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Ether"
+    >
+      <div className="logo-panel" ref={panelRef}>
+        {svgs.part1 && svgs.part1Clipped && svgs.part2 && svgs.part3 && svgs.final ? (
+          <div className="logo-vector-container">
+            <div
+              className="logo-vector-host logo-vector-layer"
+              ref={vectorHost1Ref}
+              dangerouslySetInnerHTML={{ __html: svgs.part1 }}
+            />
+            <div
+              className="logo-vector-host logo-vector-layer"
+              ref={vectorHost1ClippedRef}
+              dangerouslySetInnerHTML={{ __html: svgs.part1Clipped }}
+            />
+            <div
+              className="logo-vector-host logo-vector-layer"
+              ref={vectorHost2Ref}
+              dangerouslySetInnerHTML={{ __html: svgs.part2 }}
+            />
+            <div
+              className="logo-vector-host logo-vector-layer"
+              ref={vectorHost3Ref}
+              dangerouslySetInnerHTML={{ __html: svgs.part3 }}
+            />
+            <div
+              className="logo-vector-host logo-vector-layer"
+              ref={vectorHostFinalRef}
+              dangerouslySetInnerHTML={{ __html: svgs.final }}
+            />
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}

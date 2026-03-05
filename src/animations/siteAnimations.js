@@ -1,0 +1,509 @@
+import { gsap } from "gsap";
+import { Draggable } from "gsap/Draggable";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(Draggable, ScrollTrigger);
+
+const SHAPE_SELECTOR = "path, circle, ellipse, line, polyline, polygon, rect";
+const EXCLUDED_SELECTOR = "defs, clipPath, mask, pattern, symbol";
+
+function collectDrawableShapes(svg) {
+  return Array.from(svg.querySelectorAll(SHAPE_SELECTOR)).filter(
+    (shape) => !shape.closest(EXCLUDED_SELECTOR),
+  );
+}
+
+function buildSeamlessLoop(items, spacing, animateFunc) {
+  const overlap = Math.ceil(1 / spacing);
+  const startTime = items.length * spacing + 0.5;
+  const loopTime = (items.length + overlap) * spacing + 1;
+  const rawSequence = gsap.timeline({ paused: true });
+  const seamlessLoop = gsap.timeline({
+    paused: true,
+    repeat: -1,
+    onRepeat() {
+      if (this._time === this._dur) {
+        this._tTime += this._dur - 0.01;
+      }
+    },
+  });
+
+  const totalItems = items.length + overlap * 2;
+  for (let i = 0; i < totalItems; i += 1) {
+    const index = i % items.length;
+    const time = i * spacing;
+    rawSequence.add(animateFunc(items[index]), time);
+    if (i <= items.length) {
+      seamlessLoop.add(`label${i}`, time);
+    }
+  }
+
+  rawSequence.time(startTime);
+  seamlessLoop
+    .to(rawSequence, {
+      time: loopTime,
+      duration: loopTime - startTime,
+      ease: "none",
+    })
+    .fromTo(
+      rawSequence,
+      { time: overlap * spacing + 1 },
+      {
+        time: startTime,
+        duration: startTime - (overlap * spacing + 1),
+        immediateRender: false,
+        ease: "none",
+      },
+    );
+
+  return seamlessLoop;
+}
+
+export function createMainPageAnimations(rootElement) {
+  if (!rootElement) {
+    return undefined;
+  }
+
+  const context = gsap.context((self) => {
+    const select = self.selector;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hero = select(".hero")[0];
+    const heroImage = select(".hero-image")[0];
+    const heroItems = select(".hero-content > *");
+    const revealSections = select(".reveal-section:not(.hero)");
+    const staggerGroups = select(".stagger-in");
+
+    gsap.set([".hero-image", ".mandala-wrap", ".mandala-core-svg"], {
+      transformOrigin: "50% 50%",
+    });
+
+    if (prefersReducedMotion) {
+      gsap.set(heroItems, { autoAlpha: 1, y: 0 });
+      gsap.set(revealSections, { autoAlpha: 1, y: 0 });
+      gsap.set(".stagger-item", { autoAlpha: 1, y: 0 });
+      gsap.set(".mandala-wrap, .mandala-outer-shift, .mandala-core-svg", {
+        autoAlpha: 1,
+        scale: 1,
+        clearProps: "clipPath,willChange",
+      });
+      return;
+    }
+
+    gsap.from(heroItems, {
+      autoAlpha: 0,
+      y: 28,
+      duration: 0.85,
+      stagger: 0.11,
+      ease: "power2.out",
+      delay: 0.08,
+      overwrite: "auto",
+    });
+
+    if (hero && heroImage) {
+      gsap.to(heroImage, {
+        scale: 1.04,
+        yPercent: 4,
+        ease: "none",
+        force3D: true,
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+        },
+      });
+    }
+
+    revealSections.forEach((section) => {
+      gsap.from(section, {
+        autoAlpha: 0,
+        y: 44,
+        duration: 0.72,
+        ease: "power2.out",
+        overwrite: "auto",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 86%",
+          once: true,
+        },
+      });
+    });
+
+    staggerGroups.forEach((group) => {
+      const children = group.querySelectorAll(".stagger-item");
+      if (!children.length) {
+        return;
+      }
+
+      gsap.from(children, {
+        autoAlpha: 0,
+        y: 26,
+        duration: 0.62,
+        stagger: 0.1,
+        ease: "power2.out",
+        overwrite: "auto",
+        scrollTrigger: {
+          trigger: group,
+          start: "top 82%",
+          once: true,
+        },
+      });
+    });
+
+    gsap.set(".mandala-wrap, .mandala-outer-shift, .mandala-core-svg", {
+      willChange: "transform,opacity",
+    });
+    gsap.set(".mandala-outer-shift", { autoAlpha: 0, scale: 0.97 });
+    gsap.set(".mandala-core-svg", { autoAlpha: 0, scale: 0.92 });
+
+    const mandalaIntro = gsap.timeline({ delay: 0.06 });
+    mandalaIntro
+      .fromTo(
+        ".mandala-wrap",
+        { autoAlpha: 0, scale: 1.3 },
+        { autoAlpha: 1, scale: 1.4, duration: 0.88, ease: "power2.out" },
+      )
+      .to(
+        ".mandala-outer-shift",
+        {
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.95,
+          stagger: 0.06,
+          ease: "power2.out",
+        },
+        "<0.06",
+      )
+      .to(
+        ".mandala-core-svg",
+        { autoAlpha: 1, scale: 1, duration: 0.68, ease: "power2.out" },
+        "-=0.45",
+      )
+      .set(".mandala-wrap, .mandala-outer-shift, .mandala-core-svg", {
+        clearProps: "willChange",
+      });
+  }, rootElement);
+
+  return () => context.revert();
+}
+
+export function syncFooterMandalaSize(footerElement) {
+  if (!footerElement) {
+    return undefined;
+  }
+
+  const setFooterMandalaSize = () => {
+    footerElement.style.setProperty("--footer-mandala-size", `${footerElement.offsetHeight * 2}px`);
+  };
+
+  setFooterMandalaSize();
+
+  const observer = new ResizeObserver(setFooterMandalaSize);
+  observer.observe(footerElement);
+
+  return () => observer.disconnect();
+}
+
+export function createLogoIntroAnimation({
+  overlay,
+  panel,
+  host1,
+  host1Clipped,
+  host2,
+  host3,
+  hostFinal,
+  onComplete,
+}) {
+  const svg1 = host1?.querySelector("svg");
+  const svg1Clipped = host1Clipped?.querySelector("svg");
+  const svg2 = host2?.querySelector("svg");
+  const svg3 = host3?.querySelector("svg");
+  const svgFinal = hostFinal?.querySelector("svg");
+
+  if (!overlay || !panel || !svg1 || !svg1Clipped || !svg2 || !svg3 || !svgFinal) {
+    return undefined;
+  }
+
+  [svg1, svg1Clipped, svg2, svg3, svgFinal].forEach((svg, index) => {
+    svg.classList.add("logo-vector");
+    if (index === 4) {
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", "Ether Tarot and Theta Healing logo");
+    }
+  });
+
+  gsap.set(overlay, { autoAlpha: 1 });
+  gsap.set(panel, { autoAlpha: 0, scale: 0.96, y: 24 });
+  gsap.set(host1Clipped, { autoAlpha: 0 });
+  gsap.set(host2, { autoAlpha: 0 });
+  gsap.set(host3, { autoAlpha: 0 });
+  gsap.set(hostFinal, { autoAlpha: 0 });
+
+  const previousOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+
+  const STROKE_DURATION = 30.8;
+  const DRAWING_COMPLETE_TIME = 2.67;
+  const STAGGER_DELAY = 0.18;
+  const STROKE_WIDTH = 0.35;
+  const timelineOffset = STROKE_DURATION - DRAWING_COMPLETE_TIME;
+
+  const drawableShapes1 = collectDrawableShapes(svg1);
+  const dashShapes1 = [];
+  const fadeShapes1 = [];
+
+  drawableShapes1.forEach((shape) => {
+    const originalFill = shape.getAttribute("fill") || "";
+    const originalStroke = shape.getAttribute("stroke") || "";
+    const originalStrokeWidth = shape.getAttribute("stroke-width") || "";
+
+    shape.setAttribute("data-original-fill", originalFill);
+    shape.setAttribute("data-original-stroke", originalStroke);
+    shape.setAttribute("data-original-stroke-width", originalStrokeWidth);
+
+    const strokeColor = originalStroke && originalStroke !== "none" ? originalStroke : "#6d765f";
+    shape.setAttribute("fill", "none");
+    shape.setAttribute("stroke", strokeColor);
+    shape.setAttribute("stroke-width", STROKE_WIDTH);
+    shape.setAttribute("stroke-linecap", "round");
+    shape.setAttribute("stroke-linejoin", "round");
+
+    try {
+      const length = shape.getTotalLength();
+      if (!length || Number.isNaN(length)) {
+        fadeShapes1.push(shape);
+        return;
+      }
+
+      shape.style.strokeDasharray = `${length}`;
+      shape.style.strokeDashoffset = `${length}`;
+      dashShapes1.push(shape);
+    } catch {
+      fadeShapes1.push(shape);
+    }
+  });
+
+  const timeline = gsap.timeline({
+    defaults: { ease: "power2.out" },
+  });
+
+  timeline.fromTo(
+    panel,
+    { autoAlpha: 0, scale: 0.96, y: 24 },
+    { autoAlpha: 1, scale: 1, y: 0, duration: 0.72, ease: "power3.out" },
+  );
+
+  timeline
+    .fromTo(
+      host1,
+      { autoAlpha: 0, scale: 0.95 },
+      { autoAlpha: 1, scale: 1, duration: 0.6, ease: "power3.out" },
+      "-=0.25",
+    )
+    .fromTo(
+      host1Clipped,
+      { scale: 0.95 },
+      { scale: 1, duration: 0.6, ease: "power3.out" },
+      "-=0.6",
+    );
+
+  if (dashShapes1.length) {
+    timeline.to(
+      dashShapes1,
+      {
+        strokeDashoffset: 0,
+        duration: STROKE_DURATION,
+        stagger: {
+          each: STAGGER_DELAY,
+          from: "random",
+        },
+        ease: "power1.inOut",
+      },
+      "-=0.3",
+    );
+  }
+
+  if (fadeShapes1.length) {
+    timeline.fromTo(
+      fadeShapes1,
+      { autoAlpha: 0 },
+      {
+        autoAlpha: 1,
+        duration: 0.5,
+        stagger: {
+          each: 0.01,
+          from: "random",
+        },
+        ease: "power2.out",
+      },
+      "-=1.2",
+    );
+  }
+
+  timeline.add("drawingComplete", `-=${timelineOffset}`);
+
+  timeline
+    .to(host1, { autoAlpha: 0, duration: 1.5, ease: "power2.inOut" }, "drawingComplete")
+    .fromTo(
+      host1Clipped,
+      { autoAlpha: 0 },
+      { autoAlpha: 1, duration: 1.5, ease: "power2.inOut" },
+      "drawingComplete",
+    );
+
+  timeline.fromTo(
+    host2,
+    { autoAlpha: 1, clipPath: "inset(0 100% 0 0)" },
+    { clipPath: "inset(0 0% 0 0)", duration: 2, ease: "power2.out" },
+    "drawingComplete+=0.3",
+  );
+
+  timeline.fromTo(
+    host3,
+    { autoAlpha: 0 },
+    { autoAlpha: 1, duration: 2, ease: "power2.out" },
+    "drawingComplete+=0.8",
+  );
+
+  timeline
+    .to(
+      panel,
+      {
+        autoAlpha: 0,
+        y: -20,
+        duration: 0.55,
+        ease: "power2.inOut",
+      },
+      "drawingComplete+=3",
+    )
+    .to(overlay, { autoAlpha: 0, duration: 0.45 }, "drawingComplete+=3.4")
+    .call(() => {
+      document.body.style.overflow = previousOverflow;
+      onComplete?.();
+    }, null, "drawingComplete+=3.9");
+
+  return () => {
+    timeline.kill();
+    document.body.style.overflow = previousOverflow;
+  };
+}
+
+export function createTarotCarouselAnimation({
+  cardsElement,
+  dragProxy,
+  nextButton,
+  prevButton,
+  cardCount,
+  onActiveIndexChange,
+}) {
+  if (!cardsElement || !dragProxy || !cardCount) {
+    return undefined;
+  }
+
+  const cardElements = Array.from(cardsElement.querySelectorAll("li"));
+  if (!cardElements.length) {
+    return undefined;
+  }
+
+  const spacing = 0.12;
+  let offsetTween;
+
+  gsap.set(cardElements, {
+    xPercent: 400,
+    opacity: 0,
+    scale: 0,
+    force3D: true,
+    willChange: "transform,opacity",
+  });
+
+  const animateFunc = (element) =>
+    gsap
+      .timeline()
+      .fromTo(
+        element,
+        { scale: 0, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          zIndex: 100,
+          duration: 0.5,
+          yoyo: true,
+          repeat: 1,
+          ease: "power1.in",
+          immediateRender: false,
+          overwrite: "auto",
+        },
+      )
+      .fromTo(
+        element,
+        { xPercent: 400 },
+        {
+          xPercent: -400,
+          duration: 1,
+          ease: "none",
+          immediateRender: false,
+          overwrite: "auto",
+        },
+        0,
+      );
+
+  const seamlessLoop = buildSeamlessLoop(cardElements, spacing, animateFunc);
+  const playhead = { offset: 0 };
+  const wrapTime = gsap.utils.wrap(0, seamlessLoop.duration());
+  const activeIndexRef = { current: 0 };
+
+  const updateActiveFromOffset = (offset) => {
+    const rawIndex = Math.round(offset / spacing);
+    const nextIndex = ((rawIndex % cardCount) + cardCount) % cardCount;
+    if (nextIndex !== activeIndexRef.current) {
+      activeIndexRef.current = nextIndex;
+      onActiveIndexChange(nextIndex);
+    }
+  };
+
+  const render = () => {
+    seamlessLoop.time(wrapTime(playhead.offset));
+    updateActiveFromOffset(playhead.offset);
+  };
+
+  const animateTo = (offset) => {
+    offsetTween?.kill();
+    offsetTween = gsap.to(playhead, {
+      offset,
+      duration: 0.44,
+      ease: "power2.out",
+      overwrite: true,
+      onUpdate: render,
+    });
+  };
+
+  const handleNext = () => animateTo(playhead.offset + spacing);
+  const handlePrev = () => animateTo(playhead.offset - spacing);
+
+  nextButton?.addEventListener("click", handleNext);
+  prevButton?.addEventListener("click", handlePrev);
+
+  const draggableInstance = Draggable.create(dragProxy, {
+    type: "x",
+    trigger: cardsElement,
+    onPress() {
+      this.startOffset = playhead.offset;
+    },
+    onDrag() {
+      playhead.offset = this.startOffset + (this.startX - this.x) * 0.001;
+      render();
+    },
+  });
+
+  render();
+
+  return () => {
+    offsetTween?.kill();
+    seamlessLoop.kill();
+    nextButton?.removeEventListener("click", handleNext);
+    prevButton?.removeEventListener("click", handlePrev);
+    draggableInstance[0]?.kill();
+    gsap.set(cardElements, { clearProps: "willChange" });
+  };
+}
