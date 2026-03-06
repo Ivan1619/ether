@@ -16,24 +16,61 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="contact reveal-section bg-[linear-gradient(180deg,#efe2d9_0%,#efe3db_100%)] [background-image:radial-gradient(circle_at_50%_0%,rgba(123,140,120,0.16)_0%,rgba(123,140,120,0)_34%),linear-gradient(180deg,#efe2d9_0%,#efe3db_100%)]"
+      className="contact reveal-section z-[3]"
     >
-      <div className="mx-auto grid w-[min(92vw,74rem)] grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-[clamp(1.5rem,4vw,3rem)] max-[900px]:grid-cols-1">
-        <div className="pt-1 text-left">
-          <p className="mb-4 text-[0.72rem] uppercase tracking-[0.18em] text-[rgba(42,52,39,0.72)]">{contactContent.eyebrow}</p>
-          <h2 className="font-display text-[clamp(2.2rem,4vw,3.6rem)] leading-[0.98] text-balance">{contactContent.title}</h2>
-          <p className="mt-4 max-w-[40rem] text-base leading-7 text-[rgba(38,45,35,0.82)]">{contactContent.body}</p>
-          <ul className="mt-6 grid gap-3">
-            {contactContent.details.map((detail) => (
-              <li className="relative pl-5" key={detail}>
-                <span className="absolute left-0 top-[0.72rem] h-1.5 w-1.5 rounded-full bg-[#6f7d6d]" />
-                {detail}
-              </li>
-            ))}
-          </ul>
+      <div
+        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,#efe2d9_0%,#efe3db_100%)] [background-image:radial-gradient(circle_at_50%_0%,rgba(123,140,120,0.16)_0%,rgba(123,140,120,0)_34%),linear-gradient(180deg,#efe2d9_0%,#efe3db_100%)]"
+        aria-hidden="true"
+      />
+
+      <div
+        className="faq-mandala pointer-events-none absolute left-[-20rem] top-[-19rem] z-[1] aspect-square w-[min(46rem,65vw)] scale-[1.7] [--faq-core-size:min(18rem,33vw)] [--faq-join-shift:8.139%] max-[900px]:left-[-12.5rem] max-[900px]:top-[-12rem] max-[900px]:w-[min(35rem,120vw)] max-[900px]:scale-[1.13] max-[900px]:[--faq-core-size:min(14.5rem,52vw)] max-[900px]:[--faq-join-shift:8.8%] max-[700px]:left-[-10.75rem] max-[700px]:top-[-10rem] max-[700px]:w-[min(29rem,145vw)] max-[700px]:scale-[1.1] max-[700px]:[--faq-core-size:min(11.8rem,54vw)] max-[700px]:[--faq-join-shift:9%]"
+        aria-hidden="true"
+      >
+        <div className="faq-mandala-wrap">
+          <div className="faq-mandala-shift faq-mandala-shift-top">
+            <img className="faq-mandala-outer" src="/et.svg" alt="" />
+          </div>
+          <div className="faq-mandala-shift faq-mandala-shift-bottom">
+            <img className="faq-mandala-outer faq-mandala-outer-bottom" src="/et.svg" alt="" />
+          </div>
+          <img className="faq-mandala-core" src="/ether-logo-test-1.svg" alt="" />
+        </div>
+      </div>
+
+      <div
+        className="contact-mandala pointer-events-none absolute right-[min(-22rem,-18vw)] top-1/2 z-[1] aspect-square w-[min(44rem,62vw)] -translate-y-1/2 scale-[1.4] [--contact-core-size:min(18rem,33vw)] [filter:drop-shadow(0_20px_32px_rgba(38,45,34,0.18))] max-[900px]:right-[min(-14rem,-30vw)] max-[900px]:w-[min(34rem,100vw)] max-[700px]:right-[min(-10rem,-38vw)] max-[700px]:w-[min(28rem,120vw)]"
+        aria-hidden="true"
+      >
+        <div className="contact-mandala-wrap">
+          <div className="contact-mandala-shift contact-mandala-shift-top">
+            <img className="contact-mandala-outer" src="/et.svg" alt="" />
+          </div>
+          <div className="contact-mandala-shift contact-mandala-shift-bottom">
+            <img className="contact-mandala-outer contact-mandala-outer-bottom" src="/et.svg" alt="" />
+          </div>
+          <img className="contact-mandala-core" src="/ether-logo-test-1.svg" alt="" />
+        </div>
+      </div>
+
+      <div className="relative z-[3] mx-auto grid w-[min(92vw,74rem)] grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-[clamp(1.5rem,4vw,3rem)] max-[900px]:grid-cols-1">
+        <div className="relative isolate z-[4] pt-1 text-left">
+          <div className="relative z-[1]">
+            <p className="mb-4 text-[0.72rem] uppercase tracking-[0.18em] text-[rgba(42,52,39,0.72)]">{contactContent.eyebrow}</p>
+            <h2 className="font-display text-[clamp(2.2rem,4vw,3.6rem)] leading-[0.98] text-balance">{contactContent.title}</h2>
+            <p className="mt-4 max-w-[40rem] text-base leading-7 text-[rgba(38,45,35,0.82)]">{contactContent.body}</p>
+            <ul className="mt-6 grid gap-3">
+              {contactContent.details.map((detail) => (
+                <li className="relative pl-5" key={detail}>
+                  <span className="absolute left-0 top-[0.72rem] h-1.5 w-1.5 rounded-full bg-[#6f7d6d]" />
+                  {detail}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <form className="grid gap-4 rounded-[1.4rem] border border-[rgba(255,255,255,0.58)] bg-[linear-gradient(180deg,rgba(255,255,255,0.9)_0%,rgba(247,240,234,0.88)_100%)] p-6 shadow-[0_26px_46px_rgba(31,38,29,0.12)] backdrop-blur-md">
+        <form className="relative z-[4] grid gap-4 rounded-[1.4rem] border border-[rgba(255,255,255,0.58)] bg-[linear-gradient(180deg,rgba(255,255,255,0.9)_0%,rgba(247,240,234,0.88)_100%)] p-6 shadow-[0_26px_46px_rgba(31,38,29,0.12)] backdrop-blur-md">
           <div className="grid grid-cols-2 gap-3 max-[700px]:grid-cols-1">
             <label className="grid gap-2 text-[0.68rem] font-semibold tracking-[0.08em] uppercase text-[rgba(44,54,41,0.85)]">
               First name

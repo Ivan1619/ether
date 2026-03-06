@@ -48,11 +48,6 @@ export default function HeroSection() {
       </nav>
 
       <div
-        className="hero-left-block absolute left-[clamp(0.9rem,3vw,2.1rem)] top-[clamp(8rem,16vh,13rem)] z-[1] h-[min(18rem,37vh)] w-[min(17rem,27vw)] [transform:translateZ(14px)] border border-[rgba(235,224,214,0.35)] bg-[linear-gradient(160deg,rgba(130,148,127,0.72)_0%,rgba(96,113,95,0.78)_100%)] shadow-[0_28px_70px_rgba(26,33,24,0.22)] backdrop-blur-[2px] max-[900px]:top-[6.3rem] max-[900px]:h-[28vh] max-[900px]:w-[52vw] max-[700px]:left-[0.8rem] max-[700px]:top-[5.5rem] max-[700px]:h-[26vh] max-[700px]:w-[70vw]"
-        aria-hidden="true"
-      />
-
-      <div
         className="mandala-wrap absolute left-1/2 top-1/2 z-[1] aspect-square w-[min(72rem,114vw)] -translate-x-1/2 -translate-y-1/2 scale-[1.4] pointer-events-none [--mandala-core-size:min(24rem,40vw)] [--outer-join-shift:8.139%] [filter:drop-shadow(0_26px_36px_rgba(38,45,34,0.25))] max-[900px]:w-[138vw] max-[900px]:[--mandala-core-size:min(18rem,49vw)] max-[900px]:[--outer-join-shift:8.8%] max-[700px]:w-[168vw] max-[700px]:[--mandala-core-size:min(13rem,48vw)] max-[700px]:[--outer-join-shift:9%]"
         aria-hidden="true"
       >

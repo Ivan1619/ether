@@ -13,28 +13,6 @@ export default function FooterSection() {
         </div>
       </div>
 
-      <div className="footer-content relative z-[2] mx-auto grid w-[min(92vw,74rem)] grid-cols-[minmax(0,1.2fr)_auto_auto] items-end gap-8 text-[#f4ebe4] max-[900px]:grid-cols-1">
-        <div className="footer-brand">
-          <img
-            className="mb-4 w-[clamp(5rem,8vw,6.5rem)] [filter:brightness(0)_saturate(100%)_invert(92%)_sepia(10%)_saturate(206%)_hue-rotate(338deg)_brightness(99%)_contrast(92%)]"
-            src="/ether-logo-3.svg"
-            alt="Ether logo"
-          />
-          <p className="m-0 leading-7">Tarot and theta healing sessions designed with calm presence, care, and clear direction.</p>
-        </div>
-
-        <div className="footer-links grid justify-items-start gap-2 text-[0.78rem] uppercase tracking-[0.14em]">
-          <a href="#about">About</a>
-          <a href="#services">Sessions</a>
-          <a href="#journey">Tarot</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <div className="footer-meta grid gap-1 text-right text-[0.86rem] max-[900px]:text-left">
-          <p className="m-0 leading-7">Private online practice</p>
-          <p className="m-0 leading-7">Available by inquiry</p>
-        </div>
-      </div>
     </footer>
   );
 }
