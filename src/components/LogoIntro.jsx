@@ -63,6 +63,7 @@ export default function LogoIntro({ onComplete }) {
       host2: vectorHost2Ref.current,
       host3: vectorHost3Ref.current,
       hostFinal: vectorHostFinalRef.current,
+      mergeTarget: document.querySelector(".brand-mark-target"),
       onComplete,
     });
 
@@ -76,37 +77,37 @@ export default function LogoIntro({ onComplete }) {
 
   return (
     <div
-      className="logo-intro"
+      className="logo-intro fixed inset-0 z-30 grid h-screen w-screen place-items-center"
       ref={overlayRef}
       role="status"
       aria-live="polite"
       aria-label="Loading Ether"
     >
-      <div className="logo-panel" ref={panelRef}>
+      <div className="logo-panel grid place-items-center" ref={panelRef}>
         {svgs.part1 && svgs.part1Clipped && svgs.part2 && svgs.part3 && svgs.final ? (
-          <div className="logo-vector-container">
+          <div className="logo-vector-container relative h-[60.8vw] w-[95vw] max-w-[95vw]">
             <div
-              className="logo-vector-host logo-vector-layer"
+              className="logo-vector-host logo-vector-layer absolute flex h-full w-full items-center justify-center"
               ref={vectorHost1Ref}
               dangerouslySetInnerHTML={{ __html: svgs.part1 }}
             />
             <div
-              className="logo-vector-host logo-vector-layer"
+              className="logo-vector-host logo-vector-layer absolute flex h-full w-full items-center justify-center"
               ref={vectorHost1ClippedRef}
               dangerouslySetInnerHTML={{ __html: svgs.part1Clipped }}
             />
             <div
-              className="logo-vector-host logo-vector-layer"
+              className="logo-vector-host logo-vector-layer absolute flex h-full w-full items-center justify-center"
               ref={vectorHost2Ref}
               dangerouslySetInnerHTML={{ __html: svgs.part2 }}
             />
             <div
-              className="logo-vector-host logo-vector-layer"
+              className="logo-vector-host logo-vector-layer absolute flex h-full w-full items-center justify-center"
               ref={vectorHost3Ref}
               dangerouslySetInnerHTML={{ __html: svgs.part3 }}
             />
             <div
-              className="logo-vector-host logo-vector-layer"
+              className="logo-vector-host logo-vector-layer absolute flex h-full w-full items-center justify-center"
               ref={vectorHostFinalRef}
               dangerouslySetInnerHTML={{ __html: svgs.final }}
             />

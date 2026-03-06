@@ -7,7 +7,6 @@ import LogoIntro from "./components/LogoIntro";
 import FooterSection from "./sections/FooterSection";
 import HeroSection from "./sections/HeroSection";
 import MainSections from "./sections/MainSections";
-import "./styles.css";
 
 export default function App() {
   const rootRef = useRef(null);
@@ -34,8 +33,11 @@ export default function App() {
   }, [introDone]);
 
   return (
-    <div className={`site-shell ${introDone ? "is-ready" : "is-loading"}`} ref={rootRef}>
-      {!introDone && <LogoIntro onComplete={handleIntroComplete} />}
+    <div
+      className={`site-shell relative z-[1] ${introDone ? "is-ready" : "is-loading h-screen overflow-hidden"}`}
+      ref={rootRef}
+    >
+      <LogoIntro onComplete={handleIntroComplete} />
       <HeroSection />
       <MainSections />
       <FooterSection />

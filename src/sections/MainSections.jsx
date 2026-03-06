@@ -7,7 +7,7 @@ import ServicesSection from "./ServicesSection";
 
 export default function MainSections() {
   return (
-    <main>
+    <main className="[&>section]:relative [&>section]:isolate [&>section]:px-[clamp(1.5rem,5vw,4rem)] [&>section]:py-[4.5rem]">
       <ServicesSection />
       <AboutSection />
       <JourneySection />

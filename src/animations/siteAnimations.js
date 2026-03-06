@@ -70,6 +70,12 @@ export function createMainPageAnimations(rootElement) {
     const hero = select(".hero")[0];
     const heroImage = select(".hero-image")[0];
     const heroItems = select(".hero-content > *");
+    const nav = select(".nav")[0];
+    const navBrandInner = select(".brand-mark-inner")[0];
+    const navBrandImage = navBrandInner?.querySelector("img");
+    const navBrandMeta = select(".brand-mark-target > span:last-child")[0];
+    const navLinks = select(".nav-links")[0];
+    const navCta = select(".nav-cta")[0];
     const revealSections = select(".reveal-section:not(.hero)");
     const staggerGroups = select(".stagger-in");
 
@@ -111,6 +117,98 @@ export function createMainPageAnimations(rootElement) {
           end: "bottom top",
           scrub: 0.35,
           invalidateOnRefresh: true,
+        },
+      });
+    }
+
+    if (nav) {
+      gsap.to(nav, {
+        paddingTop: "0.35rem",
+        paddingBottom: "0.35rem",
+        boxShadow: "0 14px 28px rgba(26,32,24,0.22)",
+        background:
+          "linear-gradient(180deg, rgba(69, 83, 67, 0.74) 0%, rgba(51, 62, 50, 0.46) 100%)",
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "top+=220 top",
+          scrub: 0.25,
+        },
+      });
+    }
+
+    if (navBrandInner) {
+      gsap.to(navBrandInner, {
+        height: "4.2rem",
+        paddingLeft: "0.9rem",
+        paddingRight: "0.9rem",
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "top+=220 top",
+          scrub: 0.25,
+        },
+      });
+    }
+
+    if (navBrandImage) {
+      gsap.to(navBrandImage, {
+        width: "6.6rem",
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "top+=220 top",
+          scrub: 0.25,
+        },
+      });
+    }
+
+    if (navBrandMeta) {
+      gsap.to(navBrandMeta, {
+        scale: 0.92,
+        transformOrigin: "left center",
+        autoAlpha: 0.92,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "top+=220 top",
+          scrub: 0.25,
+        },
+      });
+    }
+
+    if (navLinks) {
+      gsap.to(navLinks, {
+        scale: 0.92,
+        transformOrigin: "center center",
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "top+=220 top",
+          scrub: 0.25,
+        },
+      });
+    }
+
+    if (navCta) {
+      gsap.to(navCta, {
+        paddingTop: "0.65rem",
+        paddingBottom: "0.65rem",
+        paddingLeft: "1.2rem",
+        paddingRight: "1.2rem",
+        scale: 0.94,
+        transformOrigin: "center center",
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "top+=220 top",
+          scrub: 0.25,
         },
       });
     }
@@ -213,6 +311,7 @@ export function createLogoIntroAnimation({
   host2,
   host3,
   hostFinal,
+  mergeTarget,
   onComplete,
 }) {
   const svg1 = host1?.querySelector("svg");
@@ -220,6 +319,9 @@ export function createLogoIntroAnimation({
   const svg2 = host2?.querySelector("svg");
   const svg3 = host3?.querySelector("svg");
   const svgFinal = hostFinal?.querySelector("svg");
+  const navElement = mergeTarget?.closest(".nav");
+  const mergeTargetInner = mergeTarget?.querySelector(".brand-mark-inner");
+  const mergeTargetLogo = mergeTargetInner?.querySelector("img");
 
   if (!overlay || !panel || !svg1 || !svg1Clipped || !svg2 || !svg3 || !svgFinal) {
     return undefined;
@@ -234,11 +336,18 @@ export function createLogoIntroAnimation({
   });
 
   gsap.set(overlay, { autoAlpha: 1 });
+  gsap.set(overlay, { zIndex: 260 });
+  gsap.set(panel, { zIndex: 260 });
   gsap.set(panel, { autoAlpha: 0, scale: 0.96, y: 24 });
   gsap.set(host1Clipped, { autoAlpha: 0 });
   gsap.set(host2, { autoAlpha: 0 });
   gsap.set(host3, { autoAlpha: 0 });
-  gsap.set(hostFinal, { autoAlpha: 0 });
+  gsap.set(hostFinal, { autoAlpha: 0, display: "flex" });
+  gsap.set(panel, { filter: "none" });
+  gsap.set(navElement, { autoAlpha: 0, visibility: "hidden" });
+  gsap.set(mergeTarget, { autoAlpha: 0 });
+  gsap.set(mergeTargetInner, { autoAlpha: 0 });
+  gsap.set(mergeTargetLogo, { autoAlpha: 0 });
 
   const previousOverflow = document.body.style.overflow;
   document.body.style.overflow = "hidden";
@@ -366,22 +475,94 @@ export function createLogoIntroAnimation({
     "drawingComplete+=0.8",
   );
 
+  const canMerge = mergeTarget && mergeTargetInner;
+
+  if (canMerge) {
+    const panelBounds = panel.getBoundingClientRect();
+    const targetLogo = mergeTargetInner.querySelector("img") || mergeTargetInner;
+    const targetBounds = targetLogo.getBoundingClientRect();
+    const targetYOffset = 24;
+    const deltaX = targetBounds.left + targetBounds.width / 2 - (panelBounds.left + panelBounds.width / 2);
+    const deltaY = targetBounds.top + targetBounds.height / 2 + targetYOffset - (panelBounds.top + panelBounds.height / 2);
+    const targetScale = targetBounds.width / panelBounds.width;
+
+    timeline
+      .call(() => {
+        overlay.style.background = "transparent";
+      }, null, "drawingComplete+=3")
+      .set(navElement, { autoAlpha: 1, visibility: "visible" }, "drawingComplete+=3")
+      .set(navElement, { backdropFilter: "none", WebkitBackdropFilter: "none" }, "drawingComplete+=3")
+      .to(mergeTarget, { autoAlpha: 1, duration: 0.12, ease: "none" }, "drawingComplete+=3")
+      .to(mergeTargetInner, { autoAlpha: 1, duration: 0.12, ease: "none" }, "drawingComplete+=3")
+      .to(
+        panel,
+        {
+          x: deltaX,
+          y: deltaY,
+          scale: targetScale,
+          duration: 1,
+          ease: "power2.inOut",
+        },
+        "drawingComplete+=3.06",
+      )
+      .to(
+        panel,
+        {
+          filter:
+            "brightness(0) saturate(100%) invert(92%) sepia(10%) saturate(206%) hue-rotate(338deg) brightness(99%) contrast(92%)",
+          duration: 0.78,
+          ease: "power1.inOut",
+        },
+        "drawingComplete+=3.1",
+      )
+      .set(hostFinal, { autoAlpha: 0 }, "drawingComplete+=4.01")
+      .set(host1Clipped, { autoAlpha: 1 }, "drawingComplete+=4.02")
+      .set(host2, { autoAlpha: 1 }, "drawingComplete+=4.02")
+      .set(host3, { autoAlpha: 1 }, "drawingComplete+=4.02")
+      .set(mergeTargetLogo, { autoAlpha: 0 }, "drawingComplete+=4.01")
+      .call(() => {
+        const travelingContainer = panel.querySelector(".logo-vector-container");
+        if (!travelingContainer || !mergeTargetInner) {
+          return;
+        }
+
+        mergeTargetInner.innerHTML = "";
+        mergeTargetInner.appendChild(travelingContainer);
+
+        Object.assign(travelingContainer.style, {
+          width: "6.6rem",
+          maxWidth: "none",
+          height: "4.2rem",
+          position: "relative",
+          filter:
+            "brightness(0) saturate(100%) invert(92%) sepia(10%) saturate(206%) hue-rotate(338deg) brightness(99%) contrast(92%) drop-shadow(0 3px 8px rgba(20, 24, 18, 0.18))",
+        });
+      }, null, "drawingComplete+=4.02")
+      .set(panel, { autoAlpha: 0, zIndex: 40, clearProps: "x,y,scale,filter" }, "drawingComplete+=4.03")
+      .set(navElement, { clearProps: "backdropFilter,WebkitBackdropFilter" }, "drawingComplete+=4.08")
+      .call(() => {
+        overlay.style.pointerEvents = "none";
+      }, null, "drawingComplete+=4.02");
+  } else {
+    timeline
+      .to(
+        panel,
+        {
+          autoAlpha: 0,
+          y: -20,
+          duration: 0.55,
+          ease: "power2.inOut",
+        },
+        "drawingComplete+=3",
+      )
+      .to(overlay, { autoAlpha: 0, duration: 0.45 }, "drawingComplete+=3.4");
+  }
+
   timeline
-    .to(
-      panel,
-      {
-        autoAlpha: 0,
-        y: -20,
-        duration: 0.55,
-        ease: "power2.inOut",
-      },
-      "drawingComplete+=3",
-    )
-    .to(overlay, { autoAlpha: 0, duration: 0.45 }, "drawingComplete+=3.4")
     .call(() => {
       document.body.style.overflow = previousOverflow;
       onComplete?.();
-    }, null, "drawingComplete+=3.9");
+    }, null, canMerge ? "drawingComplete+=4.2" : "drawingComplete+=3.9");
 
   return () => {
     timeline.kill();

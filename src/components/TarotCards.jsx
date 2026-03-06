@@ -43,14 +43,16 @@ export default function TarotCards() {
   }, []);
 
   return (
-    <section className="tarot-section">
-      <div className="section-head center">
-        <p className="kicker">Divine Guidance</p>
-        <h2>Explore the Tarot</h2>
-        <p>Discover the wisdom and insight each card holds for your journey</p>
+    <section className="tarot-section relative max-w-[56rem] overflow-hidden rounded-[1.6rem] border border-[rgba(225,210,196,0.2)] bg-[linear-gradient(180deg,#2f3d2e_0%,#283526_100%)] px-[clamp(1.3rem,3vw,2.5rem)] pb-10 pt-11 text-[#f1e8df] shadow-[0_24px_38px_rgba(20,25,18,0.3),0_44px_70px_rgba(13,18,12,0.34)]">
+      <div className="section-head">
+        <p className="mb-2 text-[0.58rem] uppercase tracking-[0.18em] text-[rgba(241,232,223,0.74)]">Card Reflection</p>
+        <h2 className="font-display text-[clamp(2.2rem,4vw,3rem)]">Explore the Tarot</h2>
+        <p className="mt-3 max-w-[32rem] leading-7 text-[rgba(241,232,223,0.82)]">
+          Move through the cards and notice which message meets you where you are.
+        </p>
       </div>
 
-      <div className="tarot-gallery">
+      <div className="tarot-gallery relative flex min-h-[18rem] w-full items-center justify-center overflow-hidden pt-8">
         <ul className="tarot-cards" ref={cardsRef}>
           {[...Array(VISIBLE_LOOP_SETS)].map((_, repeatIndex) =>
             cards.map((card, cardIndex) => (
@@ -60,18 +62,26 @@ export default function TarotCards() {
         </ul>
       </div>
 
-      <div className="tarot-actions">
-        <button type="button" className="tarot-btn tarot-prev" ref={prevBtnRef}>
+      <div className="tarot-actions mt-7 flex items-center justify-center gap-6">
+        <button
+          type="button"
+          className="rounded-full bg-[#eadbd1] px-6 py-3 text-[0.7rem] uppercase tracking-[0.1em] text-[#2a3828] transition hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.3)]"
+          ref={prevBtnRef}
+        >
           {"<"} Prev
         </button>
-        <button type="button" className="tarot-btn tarot-next" ref={nextBtnRef}>
+        <button
+          type="button"
+          className="rounded-full bg-[#eadbd1] px-6 py-3 text-[0.7rem] uppercase tracking-[0.1em] text-[#2a3828] transition hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.3)]"
+          ref={nextBtnRef}
+        >
           Next {">"}
         </button>
       </div>
 
-      <div className="tarot-description">
-        <h3>{cards[activeIndex].title}</h3>
-        <p>{cards[activeIndex].description}</p>
+      <div className="tarot-description mx-auto max-w-[40rem] px-4 pb-2 pt-8 text-center">
+        <h3 className="font-display text-[2rem] text-[#eadbd1]">{cards[activeIndex].title}</h3>
+        <p className="mt-3 text-base leading-[1.72]">{cards[activeIndex].description}</p>
       </div>
 
       <div className="drag-proxy" ref={dragProxyRef} />
