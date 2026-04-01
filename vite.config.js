@@ -3,16 +3,17 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 function getBasePath() {
-  if (process.env.VITE_BASE_PATH) {
-    return process.env.VITE_BASE_PATH;
+  const basePath = process.env.VITE_BASE_PATH;
+
+  if (!basePath) {
+    return "./";
   }
 
-  if (process.env.GITHUB_ACTIONS !== "true") {
-    return "/";
+  if (basePath === "/" || basePath === "./") {
+    return basePath;
   }
 
-  const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "";
-  return repositoryName.endsWith(".github.io") ? "/" : `/${repositoryName}/`;
+  return basePath.endsWith("/") ? basePath : `${basePath}/`;
 }
 
 export default defineConfig({

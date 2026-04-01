@@ -21,11 +21,10 @@ This project now includes a GitHub Actions workflow at `.github/workflows/deploy
 
 The Vite base path is resolved automatically:
 
-- locally it uses `/`
-- on GitHub Actions it uses `/<repo-name>/` for project Pages sites
-- for `username.github.io` repositories it uses `/`
+- by default it uses relative asset URLs via `./`, which works for both GitHub Pages project paths and custom domains
+- if you need a fixed base path, set `VITE_BASE_PATH` before building
 
-If you need to override the base path manually, set `VITE_BASE_PATH` before building.
+If you use a custom domain, include a `public/CNAME` file so GitHub Pages keeps serving the site from that domain.
 
 ## Logo files
 
