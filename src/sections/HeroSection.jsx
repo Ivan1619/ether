@@ -19,7 +19,7 @@ export default function HeroSection() {
         }}
       />
 
-      <nav className="nav fixed left-1/2 top-4 z-[200] flex w-[min(92vw,73rem)] -translate-x-1/2 items-center justify-between gap-6 overflow-hidden rounded-full border border-[rgba(243,232,223,0.34)] bg-[linear-gradient(180deg,rgba(82,96,80,0.9)_0%,rgba(67,80,65,0.84)_100%)] px-[clamp(0.9rem,2vw,1.35rem)] py-[0.55rem] shadow-[0_20px_45px_rgba(26,32,24,0.18)] backdrop-blur-md transition-[padding,background-color,box-shadow] duration-300 [isolation:isolate]">
+      <nav className="nav fixed left-1/2 top-4 z-[200] flex w-[min(92vw,73rem)] -translate-x-1/2 items-center justify-between gap-6 rounded-full border border-[rgba(243,232,223,0.34)] bg-[linear-gradient(180deg,rgba(77,92,75,0.58)_0%,rgba(58,70,57,0.3)_100%)] px-[clamp(0.9rem,2vw,1.35rem)] py-[0.55rem] shadow-[0_20px_45px_rgba(26,32,24,0.18)] backdrop-blur-md transition-[padding,background-color,box-shadow] duration-300">
         <a className="brand-mark brand-mark-target flex items-center gap-3" href="#top" aria-label="Ether home">
           <span className="brand-mark-inner flex h-[5.1rem] w-[9.1rem] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[rgba(243,232,223,0.24)] bg-[rgba(243,232,223,0.08)] px-4">
             <img
