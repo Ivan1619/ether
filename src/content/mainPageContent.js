@@ -28,7 +28,7 @@ export const services = [
     sessionValue: "theta",
     tierLabel: "Deep Reset",
     duration: "75 min session",
-    price: "€85",
+    price: "€33.3",
     priceNote: "per session",
     description:
       "For limiting beliefs, emotional blocks, and patterns that keep repeating. We work gently and directly to create internal movement.",
@@ -41,13 +41,12 @@ export const services = [
     sessionValue: "tarot",
     tierLabel: "Most Chosen",
     duration: "60 min session",
-    price: "€65",
+    price: "€22.2",
     priceNote: "per reading",
     description:
       "For insight when you need perspective. Tarot helps name what is active beneath the surface and where your next honest step lives.",
     points: ["relationship clarity", "decision support", "intuitive guidance"],
     ctaLabel: "Book Tarot",
-    featured: true,
   },
   {
     title: "Integrated Session",
@@ -55,7 +54,7 @@ export const services = [
     sessionValue: "integrated",
     tierLabel: "Full Experience",
     duration: "90 min session",
-    price: "€110",
+    price: "€44.4",
     priceNote: "per session",
     description:
       "A combined format for people who want both intuitive reflection and deeper energetic work in one experience.",

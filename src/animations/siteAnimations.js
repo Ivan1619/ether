@@ -127,7 +127,7 @@ export function createMainPageAnimations(rootElement) {
         paddingBottom: "0.35rem",
         boxShadow: "0 14px 28px rgba(26,32,24,0.22)",
         background:
-          "linear-gradient(180deg, rgba(69, 83, 67, 0.74) 0%, rgba(51, 62, 50, 0.46) 100%)",
+          "linear-gradient(180deg, rgba(68, 82, 66, 0.92) 0%, rgba(53, 64, 52, 0.86) 100%)",
         ease: "power2.out",
         scrollTrigger: {
           trigger: hero,

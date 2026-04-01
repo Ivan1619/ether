@@ -122,6 +122,16 @@
   box-shadow: inset 0 -70px 110px rgba(44, 53, 39, 0.28);
 }
 
+.hero {
+  background: #5f6f5e;
+  isolation: isolate;
+}
+
+.hero-image,
+.hero-overlay {
+  inset: -2px 0 0;
+}
+
 .hero-image,
 .mandala-wrap,
 .mandala-outer-shift,
