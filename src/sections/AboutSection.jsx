@@ -1,4 +1,5 @@
 import { aboutContent } from "../content/mainPageContent";
+import { assetPath } from "../utils/assetPath";
 
 export default function AboutSection() {
   return (
@@ -35,12 +36,12 @@ export default function AboutSection() {
       >
         <div className="about-mandala-wrap">
           <div className="about-mandala-shift about-mandala-shift-top">
-            <img className="about-mandala-outer" src="/et.svg" alt="" />
+            <img className="about-mandala-outer" src={assetPath("et.svg")} alt="" />
           </div>
           <div className="about-mandala-shift about-mandala-shift-bottom">
-            <img className="about-mandala-outer about-mandala-outer-bottom" src="/et.svg" alt="" />
+            <img className="about-mandala-outer about-mandala-outer-bottom" src={assetPath("et.svg")} alt="" />
           </div>
-          <img className="about-mandala-core" src="/ether-logo-test-1.svg" alt="" />
+          <img className="about-mandala-core" src={assetPath("ether-logo-test-1.svg")} alt="" />
         </div>
       </div>
     </section>

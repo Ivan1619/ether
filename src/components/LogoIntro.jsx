@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createLogoIntroAnimation } from "../animations/siteAnimations";
+import { assetPath } from "../utils/assetPath";
 
 export default function LogoIntro({ onComplete }) {
   const overlayRef = useRef(null);
@@ -22,11 +23,11 @@ export default function LogoIntro({ onComplete }) {
     let mounted = true;
 
     Promise.all([
-      fetch("/ether-logo-1.svg").then((r) => r.ok ? r.text() : Promise.reject()),
-      fetch("/ether-logo-clipped.svg").then((r) => r.ok ? r.text() : Promise.reject()),
-      fetch("/ether-logo-2.svg").then((r) => r.ok ? r.text() : Promise.reject()),
-      fetch("/ether-logo-3.svg").then((r) => r.ok ? r.text() : Promise.reject()),
-      fetch("/ether-logo.svg").then((r) => r.ok ? r.text() : Promise.reject()),
+      fetch(assetPath("ether-logo-1.svg")).then((r) => r.ok ? r.text() : Promise.reject()),
+      fetch(assetPath("ether-logo-clipped.svg")).then((r) => r.ok ? r.text() : Promise.reject()),
+      fetch(assetPath("ether-logo-2.svg")).then((r) => r.ok ? r.text() : Promise.reject()),
+      fetch(assetPath("ether-logo-3.svg")).then((r) => r.ok ? r.text() : Promise.reject()),
+      fetch(assetPath("ether-logo.svg")).then((r) => r.ok ? r.text() : Promise.reject()),
     ])
       .then(([part1, part1Clipped, part2, part3, final]) => {
         if (mounted) {

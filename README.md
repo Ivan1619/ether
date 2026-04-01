@@ -15,6 +15,18 @@ npm install
 npm run dev
 ```
 
+## Deploy to GitHub Pages
+
+This project now includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml`.
+
+The Vite base path is resolved automatically:
+
+- locally it uses `/`
+- on GitHub Actions it uses `/<repo-name>/` for project Pages sites
+- for `username.github.io` repositories it uses `/`
+
+If you need to override the base path manually, set `VITE_BASE_PATH` before building.
+
 ## Logo files
 
 GSAP draw animation uses:

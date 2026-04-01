@@ -1,21 +1,22 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { createTarotCarouselAnimation } from "../animations/siteAnimations";
+import { assetPath } from "../utils/assetPath";
 
 const cards = [
   {
-    image: "/cards/TheEmpress.png",
+    image: assetPath("cards/TheEmpress.png"),
     title: "The Empress",
     description:
       "Abundance, nurturing, fertility, and creative expression. The Empress represents the divine feminine energy and connection to nature.",
   },
   {
-    image: "/cards/TheMoon.png",
+    image: assetPath("cards/TheMoon.png"),
     title: "The Moon",
     description:
       "Intuition, dreams, illusions, and the subconscious. The Moon guides us through uncertainty and reveals hidden truths.",
   },
   {
-    image: "/cards/TheStar.png",
+    image: assetPath("cards/TheStar.png"),
     title: "The Star",
     description:
       "Hope, inspiration, serenity, and spiritual guidance. The Star brings renewal and a sense of purpose after difficult times.",

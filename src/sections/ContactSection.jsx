@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { contactContent } from "../content/mainPageContent";
+import { assetPath } from "../utils/assetPath";
 
 export default function ContactSection() {
   const [selectedSession, setSelectedSession] = useState("");
@@ -29,12 +30,12 @@ export default function ContactSection() {
       >
         <div className="faq-mandala-wrap">
           <div className="faq-mandala-shift faq-mandala-shift-top">
-            <img className="faq-mandala-outer" src="/et.svg" alt="" />
+            <img className="faq-mandala-outer" src={assetPath("et.svg")} alt="" />
           </div>
           <div className="faq-mandala-shift faq-mandala-shift-bottom">
-            <img className="faq-mandala-outer faq-mandala-outer-bottom" src="/et.svg" alt="" />
+            <img className="faq-mandala-outer faq-mandala-outer-bottom" src={assetPath("et.svg")} alt="" />
           </div>
-          <img className="faq-mandala-core" src="/ether-logo-test-1.svg" alt="" />
+          <img className="faq-mandala-core" src={assetPath("ether-logo-test-1.svg")} alt="" />
         </div>
       </div>
 
@@ -44,12 +45,12 @@ export default function ContactSection() {
       >
         <div className="contact-mandala-wrap">
           <div className="contact-mandala-shift contact-mandala-shift-top">
-            <img className="contact-mandala-outer" src="/et.svg" alt="" />
+            <img className="contact-mandala-outer" src={assetPath("et.svg")} alt="" />
           </div>
           <div className="contact-mandala-shift contact-mandala-shift-bottom">
-            <img className="contact-mandala-outer contact-mandala-outer-bottom" src="/et.svg" alt="" />
+            <img className="contact-mandala-outer contact-mandala-outer-bottom" src={assetPath("et.svg")} alt="" />
           </div>
-          <img className="contact-mandala-core" src="/ether-logo-test-1.svg" alt="" />
+          <img className="contact-mandala-core" src={assetPath("ether-logo-test-1.svg")} alt="" />
         </div>
       </div>
 

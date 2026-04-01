@@ -1,4 +1,5 @@
 import { heroContent, navLinks } from "../content/mainPageContent";
+import { assetPath } from "../utils/assetPath";
 
 export default function HeroSection() {
   return (
@@ -23,7 +24,7 @@ export default function HeroSection() {
           <span className="brand-mark-inner flex h-[5.1rem] w-[9.1rem] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[rgba(243,232,223,0.24)] bg-[rgba(243,232,223,0.08)] px-4">
             <img
               className="block w-[clamp(6.2rem,8.8vw,8rem)] opacity-0 [filter:brightness(0)_saturate(100%)_invert(92%)_sepia(10%)_saturate(206%)_hue-rotate(338deg)_brightness(99%)_contrast(92%)_drop-shadow(0_3px_8px_rgba(20,24,18,0.18))]"
-              src="/ether-logo.svg"
+              src={assetPath("ether-logo.svg")}
               alt="Ether logo"
             />
           </span>
@@ -52,12 +53,12 @@ export default function HeroSection() {
         aria-hidden="true"
       >
         <div className="mandala-outer-shift mandala-outer-shift-top">
-          <img className="mandala-outer" src="/et.svg" alt="" />
+          <img className="mandala-outer" src={assetPath("et.svg")} alt="" />
         </div>
         <div className="mandala-outer-shift mandala-outer-shift-bottom">
-          <img className="mandala-outer mandala-outer-bottom" src="/et.svg" alt="" />
+          <img className="mandala-outer mandala-outer-bottom" src={assetPath("et.svg")} alt="" />
         </div>
-        <img className="mandala-core-svg" src="/ether-logo-test-1.svg" alt="" />
+        <img className="mandala-core-svg" src={assetPath("ether-logo-test-1.svg")} alt="" />
       </div>
 
       <div className="hero-content hero-card absolute bottom-[clamp(1.8rem,3vh,3.1rem)] left-[clamp(1.2rem,3vw,2.1rem)] z-[2] max-w-[min(24rem,31vw)] overflow-hidden rounded-md border border-[rgba(228,218,209,0.42)] bg-[linear-gradient(160deg,rgba(104,118,102,0.92)_0%,rgba(86,100,84,0.96)_100%)] px-[1.4rem] py-[1.2rem] text-[#f5efe8] shadow-[0_18px_34px_rgba(30,35,26,0.26),0_34px_75px_rgba(18,22,16,0.28)] [transform:translateZ(48px)] max-[700px]:left-4 max-[700px]:max-w-[min(21rem,88vw)] max-[700px]:px-[1.1rem] max-[700px]:py-4">
