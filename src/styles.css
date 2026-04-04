@@ -126,7 +126,8 @@
 .mandala-wrap,
 .mandala-outer-shift,
 .mandala-core-svg,
-.tarot-cards li {
+.tarot-cards li,
+.service-card {
   backface-visibility: hidden;
 }
 
@@ -461,6 +462,81 @@ main section::after {
   contain: layout paint;
 }
 
+.service-grid,
+.service-card-shell,
+.service-card-stage {
+  transform-style: preserve-3d;
+}
+
+.service-card-shell {
+  isolation: isolate;
+}
+
+.service-card-stage {
+  transform-origin: center center;
+}
+
+.service-card-back {
+  pointer-events: none;
+  overflow: hidden;
+  border: 1px solid rgba(247, 239, 232, 0.42);
+  border-radius: 1.7rem;
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 251, 247, 0.88) 0%, rgba(255, 251, 247, 0.18) 14%, transparent 15%),
+    linear-gradient(180deg, rgba(231, 220, 209, 0.98) 0%, rgba(208, 193, 180, 0.96) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 249, 243, 0.36),
+    0 22px 44px rgba(27, 34, 26, 0.18);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.service-card-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 50% 58%, rgba(120, 137, 116, 0.12) 0%, transparent 30%);
+}
+
+.service-card-back__emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7.5rem;
+  height: 7.5rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(92, 108, 89, 0.2);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(119, 135, 115, 0.2) 0%, rgba(119, 135, 115, 0.2) 18%, transparent 19%),
+    radial-gradient(circle, transparent 0%, transparent 46%, rgba(111, 126, 107, 0.34) 47%, rgba(111, 126, 107, 0.34) 49%, transparent 50%),
+    radial-gradient(circle, transparent 0%, transparent 66%, rgba(111, 126, 107, 0.16) 67%, rgba(111, 126, 107, 0.16) 69%, transparent 70%);
+}
+
+.service-card-back__emblem::before,
+.service-card-back__emblem::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: rgba(111, 126, 107, 0.42);
+}
+
+.service-card-back__emblem::before {
+  transform: translate(-50%, -320%);
+}
+
+.service-card-back__emblem::after {
+  transform: translate(-50%, 220%);
+}
+
 .tarot-cards {
   position: absolute;
   left: 50%;
@@ -491,18 +567,6 @@ main section::after {
 .drag-proxy {
   position: absolute;
   visibility: hidden;
-}
-
-@media (min-width: 1051px) {
-  .service-card--theta {
-    transform: perspective(1600px) rotateY(18deg);
-    transform-origin: right center;
-  }
-
-  .service-card--integrated {
-    transform: perspective(1600px) rotateY(-18deg);
-    transform-origin: left center;
-  }
 }
 
 @media (max-width: 900px) {

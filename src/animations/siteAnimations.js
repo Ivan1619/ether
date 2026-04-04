@@ -59,11 +59,101 @@ function buildSeamlessLoop(items, spacing, animateFunc) {
   return seamlessLoop;
 }
 
+function getServiceCardFoldOffset(card, centerCard, position) {
+  if (!card || !centerCard || position === "center") {
+    return 0;
+  }
+
+  const cardShell = card.closest(".service-card-shell");
+  const centerShell = centerCard.closest(".service-card-shell");
+  if (!cardShell || !centerShell) {
+    return 0;
+  }
+
+  const cardRect = cardShell.getBoundingClientRect();
+  const centerRect = centerShell.getBoundingClientRect();
+
+  if (position === "left") {
+    return centerRect.left - cardRect.right;
+  }
+
+  if (position === "right") {
+    return centerRect.right - cardRect.left;
+  }
+
+  return 0;
+}
+
+const SERVICE_CARD_FOLDED_STATES = {
+  left: {
+    yPercent: 0,
+    rotationY: 179.4,
+    rotationX: 0,
+    z: 32,
+    scale: 1,
+    autoAlpha: 1,
+    transformOrigin: "100% 50%",
+  },
+  center: {
+    x: 0,
+    yPercent: 0,
+    rotationY: 0,
+    rotationX: 0,
+    z: -32,
+    scale: 0.97,
+    autoAlpha: 0.96,
+    transformOrigin: "50% 50%",
+  },
+  right: {
+    yPercent: 0,
+    rotationY: -179.4,
+    rotationX: 0,
+    z: 32,
+    scale: 1,
+    autoAlpha: 1,
+    transformOrigin: "0% 50%",
+  },
+};
+
+const SERVICE_CARD_FINAL_STATES = {
+  left: {
+    x: 0,
+    yPercent: 0,
+    rotationY: 14,
+    rotationX: 0,
+    z: 0,
+    scale: 1,
+    autoAlpha: 0.92,
+    transformOrigin: "100% 50%",
+  },
+  center: {
+    x: 0,
+    yPercent: -4,
+    rotationY: 0,
+    rotationX: 0,
+    z: 56,
+    scale: 1.03,
+    autoAlpha: 1,
+    transformOrigin: "50% 50%",
+  },
+  right: {
+    x: 0,
+    yPercent: 0,
+    rotationY: -14,
+    rotationX: 0,
+    z: 0,
+    scale: 1,
+    autoAlpha: 0.92,
+    transformOrigin: "0% 50%",
+  },
+};
+
 export function createMainPageAnimations(rootElement) {
   if (!rootElement) {
     return undefined;
   }
 
+  const cleanupFns = [];
   const context = gsap.context((self) => {
     const select = self.selector;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -80,10 +170,36 @@ export function createMainPageAnimations(rootElement) {
     const navCta = select(".nav-cta")[0];
     const revealSections = select(".reveal-section:not(.hero)");
     const staggerGroups = select(".stagger-in");
+    const serviceGrid = select(".service-grid")[0];
+    const serviceCardStages = Array.from(select(".service-card-stage"));
+    const serviceCardShells = Array.from(select(".service-card-shell"));
+    const isDesktopServices = window.matchMedia("(min-width: 1051px)").matches;
     const mandalaTargetScale = mandalaWrap
       ? Number.parseFloat(getComputedStyle(mandalaWrap).getPropertyValue("--hero-mandala-scale")) || 1.4
       : 1.4;
     const mandalaStartScale = Math.max(mandalaTargetScale - 0.1, 0.84);
+
+    const setServiceCardsToState = (stateMap) => {
+      serviceCardStages.forEach((card) => {
+        const position = card.dataset.serviceCard;
+        const nextState = stateMap[position];
+        if (!nextState) {
+          return;
+        }
+
+        gsap.set(card, {
+          ...nextState,
+          force3D: true,
+        });
+      });
+    };
+
+    const clearServiceCardInlineState = () => {
+      gsap.set(serviceCardStages, {
+        clearProps: "x,transform,transformOrigin,opacity,visibility,willChange",
+      });
+      gsap.set(serviceCardShells, { clearProps: "zIndex" });
+    };
 
     gsap.set([".hero-image", ".mandala-wrap", ".mandala-core-svg"], {
       transformOrigin: "50% 50%",
@@ -103,6 +219,12 @@ export function createMainPageAnimations(rootElement) {
         scale: 1,
         clearProps: "clipPath,willChange",
       });
+      if (isDesktopServices) {
+        setServiceCardsToState(SERVICE_CARD_FINAL_STATES);
+        gsap.set(serviceCardShells, { clearProps: "zIndex" });
+      } else {
+        clearServiceCardInlineState();
+      }
       return;
     }
 
@@ -261,6 +383,114 @@ export function createMainPageAnimations(rootElement) {
       });
     });
 
+    if (serviceGrid && serviceCardStages.length === 3) {
+      if (isDesktopServices) {
+        const leftCard = serviceCardStages.find((card) => card.dataset.serviceCard === "left");
+        const centerCard = serviceCardStages.find((card) => card.dataset.serviceCard === "center");
+        const rightCard = serviceCardStages.find((card) => card.dataset.serviceCard === "right");
+        const leftShell = leftCard?.closest(".service-card-shell");
+        const centerShell = centerCard?.closest(".service-card-shell");
+        const rightShell = rightCard?.closest(".service-card-shell");
+
+        if (leftCard && centerCard && rightCard && leftShell && centerShell && rightShell) {
+          const setFoldedShellOrder = () => {
+            gsap.set(centerShell, { zIndex: 3 });
+            gsap.set([leftShell, rightShell], { zIndex: 5 });
+          };
+
+          const setFinalShellOrder = () => {
+            gsap.set(centerShell, { zIndex: 3 });
+            gsap.set([leftShell, rightShell], { zIndex: 1 });
+          };
+
+          const setFoldedServiceCards = () => {
+            setFoldedShellOrder();
+            gsap.set(centerCard, {
+              ...SERVICE_CARD_FOLDED_STATES.center,
+              force3D: true,
+            });
+            gsap.set(leftCard, {
+              ...SERVICE_CARD_FOLDED_STATES.left,
+              x: getServiceCardFoldOffset(leftCard, centerCard, "left"),
+              force3D: true,
+            });
+            gsap.set(rightCard, {
+              ...SERVICE_CARD_FOLDED_STATES.right,
+              x: getServiceCardFoldOffset(rightCard, centerCard, "right"),
+              force3D: true,
+            });
+            gsap.set(serviceCardStages, { willChange: "transform,opacity" });
+          };
+
+          const serviceCardsTimeline = gsap
+            .timeline({
+              paused: true,
+              defaults: {
+                ease: "power3.out",
+                overwrite: "auto",
+              },
+              onComplete: () => {
+                setFinalShellOrder();
+                gsap.set(serviceCardStages, { clearProps: "willChange" });
+              },
+            })
+            .to(
+              rightCard,
+              {
+                ...SERVICE_CARD_FINAL_STATES.right,
+                x: 0,
+                duration: 1.28,
+                ease: "power2.inOut",
+              },
+              0,
+            )
+            .to(
+              centerCard,
+              {
+                ...SERVICE_CARD_FINAL_STATES.center,
+                duration: 0.94,
+                ease: "power2.out",
+              },
+              0.18,
+            )
+            .to(
+              leftCard,
+              {
+                ...SERVICE_CARD_FINAL_STATES.left,
+                x: 0,
+                duration: 1.28,
+                ease: "power2.inOut",
+              },
+              0.3,
+            )
+            .set(serviceCardStages, { clearProps: "willChange" });
+
+          const playServiceCards = () => {
+            serviceCardsTimeline.pause(0);
+            setFoldedServiceCards();
+            serviceCardsTimeline.play(0);
+          };
+
+          setFinalShellOrder();
+          setServiceCardsToState(SERVICE_CARD_FINAL_STATES);
+
+          ScrollTrigger.create({
+            trigger: serviceGrid,
+            start: "top 74%",
+            once: true,
+            onEnter: playServiceCards,
+          });
+
+          window.addEventListener("ether:services-unfold-test", playServiceCards);
+          cleanupFns.push(() => {
+            window.removeEventListener("ether:services-unfold-test", playServiceCards);
+          });
+        }
+      } else {
+        clearServiceCardInlineState();
+      }
+    }
+
     gsap.set(".mandala-wrap, .mandala-outer-shift, .mandala-core-svg", {
       willChange: "transform,opacity",
     });
@@ -295,7 +525,10 @@ export function createMainPageAnimations(rootElement) {
       });
   }, rootElement);
 
-  return () => context.revert();
+  return () => {
+    cleanupFns.forEach((cleanup) => cleanup());
+    context.revert();
+  };
 }
 
 export function syncFooterMandalaSize(footerElement) {
