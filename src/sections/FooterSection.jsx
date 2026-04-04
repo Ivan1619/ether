@@ -11,7 +11,7 @@ export default function FooterSection() {
           <div className="footer-mandala-shift footer-mandala-shift-bottom">
             <img className="footer-mandala-outer footer-mandala-outer-bottom" src={assetPath("et.svg")} alt="" />
           </div>
-          <img className="footer-mandala-core" src={assetPath("ether-logo-test-1.svg")} alt="" />
+          <img className="footer-mandala-core" src={assetPath("ether-logo-1-test-orange.svg")} alt="" />
         </div>
       </div>
 

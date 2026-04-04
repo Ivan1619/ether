@@ -181,7 +181,7 @@
   height: 100%;
   object-fit: contain;
   opacity: 0.9;
-  filter: brightness(0) saturate(100%) invert(71%) sepia(20%) saturate(338%) hue-rotate(338deg) brightness(90%) contrast(90%);
+  filter: none;
 }
 
 .mandala-outer-bottom,
@@ -203,15 +203,35 @@
   z-index: 3;
   object-fit: contain;
   opacity: 1;
-  filter:
-    brightness(0) saturate(100%) invert(69%) sepia(16%) saturate(367%) hue-rotate(341deg) brightness(88%) contrast(93%)
-    drop-shadow(0 10px 20px rgba(34, 41, 30, 0.35));
+  filter: none;
 }
 
 .mandala-core-svg {
   width: var(--mandala-core-size);
   height: var(--mandala-core-size);
   transform: translate(-50%, -50%);
+}
+
+.hero-mandala,
+.about-mandala,
+.faq-mandala,
+.contact-mandala,
+.footer-mandala {
+  contain: layout paint;
+}
+
+.hero-mandala::before {
+  box-shadow: inset 0 0 0 1px rgba(251, 245, 240, 0.42), 0 14px 28px rgba(48, 58, 44, 0.14);
+}
+
+.hero-mandala .mandala-outer {
+  opacity: 0.7;
+  filter: none;
+}
+
+.hero-mandala .mandala-core-svg {
+  opacity: 0.92;
+  filter: none;
 }
 
 main section::after {
@@ -280,6 +300,7 @@ main section::after {
   border-radius: 9999px;
   background: #efe3db;
   z-index: 2;
+  box-shadow: 0 14px 28px rgba(52, 61, 46, 0.12);
 }
 
 .faq-mandala-shift-top {
@@ -315,6 +336,7 @@ main section::after {
   border-radius: 9999px;
   background: #efe3db;
   z-index: 2;
+  box-shadow: 0 14px 28px rgba(52, 61, 46, 0.12);
 }
 
 .contact-mandala-shift-top {
@@ -410,10 +432,11 @@ main section::after {
   transform: translateX(-50%);
   pointer-events: none;
   opacity: 0.88;
-  filter: drop-shadow(0 24px 44px rgba(31, 37, 28, 0.24));
+  filter: none;
 }
 
 .footer-mandala-wrap {
+  position: relative;
   transform: scale(var(--footer-mandala-zoom));
   transform-origin: center;
   --footer-join-shift: 8.139%;
@@ -470,6 +493,18 @@ main section::after {
   visibility: hidden;
 }
 
+@media (min-width: 1051px) {
+  .service-card--theta {
+    transform: perspective(1600px) rotateY(18deg);
+    transform-origin: right center;
+  }
+
+  .service-card--integrated {
+    transform: perspective(1600px) rotateY(-18deg);
+    transform-origin: left center;
+  }
+}
+
 @media (max-width: 900px) {
   .about-mandala-wrap {
     --about-join-shift: 8.8%;
@@ -500,5 +535,41 @@ main section::after {
   .footer-mandala-wrap {
     --footer-join-shift: 9%;
     --footer-core-size: min(11rem, 52vw);
+  }
+}
+
+@media (max-width: 520px) {
+  .tarot-cards {
+    width: 8.6rem;
+    height: 12.9rem;
+  }
+
+  .tarot-cards li {
+    width: 8.6rem;
+    border-radius: 0.65rem;
+  }
+
+  .about-mandala-wrap {
+    --about-join-shift: 9.2%;
+    --about-core-size: min(11rem, 52vw);
+  }
+
+  .contact-mandala-wrap {
+    --contact-join-shift: 9.2%;
+    --contact-core-size: min(9.75rem, 46vw);
+  }
+
+  .footer-mandala-wrap {
+    --footer-join-shift: 9.2%;
+    --footer-core-size: min(9rem, 48vw);
+  }
+
+  .faq-summary {
+    padding-right: 2.35rem;
+  }
+
+  .faq-summary::before,
+  .faq-summary::after {
+    right: 0.15rem;
   }
 }

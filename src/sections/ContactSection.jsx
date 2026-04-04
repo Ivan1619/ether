@@ -25,7 +25,7 @@ export default function ContactSection() {
       />
 
       <div
-        className="faq-mandala pointer-events-none absolute left-[-20rem] top-[-19rem] z-[1] aspect-square w-[min(46rem,65vw)] scale-[1.7] [--faq-core-size:min(18rem,33vw)] [--faq-join-shift:8.139%] max-[900px]:left-[-12.5rem] max-[900px]:top-[-12rem] max-[900px]:w-[min(35rem,120vw)] max-[900px]:scale-[1.13] max-[900px]:[--faq-core-size:min(14.5rem,52vw)] max-[900px]:[--faq-join-shift:8.8%] max-[700px]:left-[-10.75rem] max-[700px]:top-[-10rem] max-[700px]:w-[min(29rem,145vw)] max-[700px]:scale-[1.1] max-[700px]:[--faq-core-size:min(11.8rem,54vw)] max-[700px]:[--faq-join-shift:9%]"
+        className="faq-mandala pointer-events-none absolute left-[-20rem] top-[-19rem] z-[1] aspect-square w-[min(46rem,65vw)] scale-[1.7] [--faq-core-size:min(18rem,33vw)] [--faq-join-shift:8.139%] max-[900px]:left-[-12.5rem] max-[900px]:top-[-12rem] max-[900px]:w-[min(35rem,120vw)] max-[900px]:scale-[1.13] max-[900px]:opacity-65 max-[900px]:[--faq-core-size:min(14.5rem,52vw)] max-[900px]:[--faq-join-shift:8.8%] max-[700px]:left-[-10.75rem] max-[700px]:top-[-8rem] max-[700px]:w-[min(29rem,145vw)] max-[700px]:scale-[1.02] max-[700px]:opacity-45 max-[700px]:[--faq-core-size:min(11.8rem,54vw)] max-[700px]:[--faq-join-shift:9%]"
         aria-hidden="true"
       >
         <div className="faq-mandala-wrap">
@@ -35,12 +35,12 @@ export default function ContactSection() {
           <div className="faq-mandala-shift faq-mandala-shift-bottom">
             <img className="faq-mandala-outer faq-mandala-outer-bottom" src={assetPath("et.svg")} alt="" />
           </div>
-          <img className="faq-mandala-core" src={assetPath("ether-logo-test-1.svg")} alt="" />
+          <img className="faq-mandala-core" src={assetPath("ether-logo-1-test-orange.svg")} alt="" />
         </div>
       </div>
 
       <div
-        className="contact-mandala pointer-events-none absolute right-[min(-22rem,-18vw)] top-1/2 z-[1] aspect-square w-[min(44rem,62vw)] -translate-y-1/2 scale-[1.4] [--contact-core-size:min(18rem,33vw)] [filter:drop-shadow(0_20px_32px_rgba(38,45,34,0.18))] max-[900px]:right-[min(-14rem,-30vw)] max-[900px]:w-[min(34rem,100vw)] max-[700px]:right-[min(-10rem,-38vw)] max-[700px]:w-[min(28rem,120vw)]"
+        className="contact-mandala pointer-events-none absolute right-[min(-22rem,-18vw)] top-1/2 z-[1] aspect-square w-[min(44rem,62vw)] -translate-y-1/2 scale-[1.4] [--contact-core-size:min(18rem,33vw)] max-[900px]:right-[min(-14rem,-30vw)] max-[900px]:w-[min(34rem,100vw)] max-[900px]:opacity-65 max-[700px]:right-[min(-10rem,-38vw)] max-[700px]:top-auto max-[700px]:bottom-[-5rem] max-[700px]:w-[min(28rem,120vw)] max-[700px]:translate-y-0 max-[700px]:opacity-40"
         aria-hidden="true"
       >
         <div className="contact-mandala-wrap">
@@ -50,11 +50,11 @@ export default function ContactSection() {
           <div className="contact-mandala-shift contact-mandala-shift-bottom">
             <img className="contact-mandala-outer contact-mandala-outer-bottom" src={assetPath("et.svg")} alt="" />
           </div>
-          <img className="contact-mandala-core" src={assetPath("ether-logo-test-1.svg")} alt="" />
+          <img className="contact-mandala-core" src={assetPath("ether-logo-1-test-orange.svg")} alt="" />
         </div>
       </div>
 
-      <div className="relative z-[3] mx-auto grid w-[min(92vw,74rem)] grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-[clamp(1.5rem,4vw,3rem)] max-[900px]:grid-cols-1">
+      <div className="relative z-[3] mx-auto grid w-full max-w-[74rem] grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-[clamp(1.5rem,4vw,3rem)] max-[900px]:grid-cols-1">
         <div className="relative isolate z-[4] pt-1 text-left">
           <div className="relative z-[1]">
             <p className="mb-4 text-[0.72rem] uppercase tracking-[0.18em] text-[rgba(42,52,39,0.72)]">{contactContent.eyebrow}</p>
@@ -71,7 +71,7 @@ export default function ContactSection() {
           </div>
         </div>
 
-        <form className="relative z-[4] grid gap-4 rounded-[1.4rem] border border-[rgba(255,255,255,0.58)] bg-[linear-gradient(180deg,rgba(255,255,255,0.9)_0%,rgba(247,240,234,0.88)_100%)] p-6 shadow-[0_26px_46px_rgba(31,38,29,0.12)] backdrop-blur-md">
+        <form className="relative z-[4] grid gap-4 rounded-[1.4rem] border border-[rgba(255,255,255,0.58)] bg-[linear-gradient(180deg,rgba(255,255,255,0.9)_0%,rgba(247,240,234,0.88)_100%)] p-6 shadow-[0_26px_46px_rgba(31,38,29,0.12)] backdrop-blur-md max-[700px]:p-5">
           <div className="grid grid-cols-2 gap-3 max-[700px]:grid-cols-1">
             <label className="grid gap-2 text-[0.68rem] font-semibold tracking-[0.08em] uppercase text-[rgba(44,54,41,0.85)]">
               First name
@@ -111,14 +111,14 @@ export default function ContactSection() {
               placeholder="Share a few lines about what you would like help with."
             />
           </label>
-          <div className="checkbox-row flex items-center gap-3">
+          <div className="checkbox-row flex items-start gap-3">
             <input className="m-0 h-4 w-4 shrink-0" id="follow-up-opt-in" type="checkbox" />
             <label className="cursor-pointer text-[0.8rem] leading-6 tracking-normal normal-case text-[rgba(44,54,41,0.85)]" htmlFor="follow-up-opt-in">
               I am happy to receive follow-up information by email
             </label>
           </div>
           <button
-            className="w-fit rounded-full bg-[linear-gradient(180deg,#efdfd2_0%,#dfc9b8_100%)] px-5 py-3 text-[0.68rem] uppercase tracking-[0.16em] shadow-[0_8px_18px_rgba(33,39,30,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_22px_rgba(28,34,26,0.24)]"
+            className="w-fit rounded-full bg-[linear-gradient(180deg,#efdfd2_0%,#dfc9b8_100%)] px-5 py-3 text-[0.68rem] uppercase tracking-[0.16em] shadow-[0_8px_18px_rgba(33,39,30,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_22px_rgba(28,34,26,0.24)] max-[700px]:w-full"
             type="submit"
           >
             Send inquiry

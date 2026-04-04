@@ -4,8 +4,15 @@
     <list default="true" id="993ae219-17a6-4d5a-ad6a-7eed48e4eec2" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/animations/siteAnimations.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/animations/siteAnimations.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/content/mainPageContent.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/content/mainPageContent.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/TarotCards.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/TarotCards.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/sections/AboutSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/sections/AboutSection.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/sections/BlogSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/sections/BlogSection.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/sections/ContactSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/sections/ContactSection.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/sections/FaqSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/sections/FaqSection.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/sections/HeroSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/sections/HeroSection.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/sections/JourneySection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/sections/JourneySection.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/sections/MainSections.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/sections/MainSections.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/sections/ServicesSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/sections/ServicesSection.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -27,21 +34,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "javascript.preferred.runtime.type.id": "node",
-    "last_opened_file_path": "C:/Users/Ivan/Documents/Old/ether",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Ivan/Documents/Old/ether&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Ivan\Documents\Old\ether" />
@@ -68,7 +75,8 @@
       <workItem from="1772472991234" duration="2676000" />
       <workItem from="1772538656586" duration="1735000" />
       <workItem from="1772751369894" duration="8986000" />
-      <workItem from="1775060486879" duration="899000" />
+      <workItem from="1775060486879" duration="1203000" />
+      <workItem from="1775295239218" duration="4243000" />
     </task>
     <servers />
   </component>

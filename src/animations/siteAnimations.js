@@ -70,7 +70,9 @@ export function createMainPageAnimations(rootElement) {
     const hero = select(".hero")[0];
     const heroImage = select(".hero-image")[0];
     const heroItems = select(".hero-content > *");
+    const mandalaWrap = select(".mandala-wrap")[0];
     const nav = select(".nav")[0];
+    const isMobileNav = nav?.dataset.navVariant === "mobile";
     const navBrandInner = select(".brand-mark-inner")[0];
     const navBrandImage = navBrandInner?.querySelector("img");
     const navBrandMeta = select(".brand-mark-target > span:last-child")[0];
@@ -78,6 +80,10 @@ export function createMainPageAnimations(rootElement) {
     const navCta = select(".nav-cta")[0];
     const revealSections = select(".reveal-section:not(.hero)");
     const staggerGroups = select(".stagger-in");
+    const mandalaTargetScale = mandalaWrap
+      ? Number.parseFloat(getComputedStyle(mandalaWrap).getPropertyValue("--hero-mandala-scale")) || 1.4
+      : 1.4;
+    const mandalaStartScale = Math.max(mandalaTargetScale - 0.1, 0.84);
 
     gsap.set([".hero-image", ".mandala-wrap", ".mandala-core-svg"], {
       transformOrigin: "50% 50%",
@@ -87,7 +93,12 @@ export function createMainPageAnimations(rootElement) {
       gsap.set(heroItems, { autoAlpha: 1, y: 0 });
       gsap.set(revealSections, { autoAlpha: 1, y: 0 });
       gsap.set(".stagger-item", { autoAlpha: 1, y: 0 });
-      gsap.set(".mandala-wrap, .mandala-outer-shift, .mandala-core-svg", {
+      gsap.set(".mandala-wrap", {
+        autoAlpha: 1,
+        scale: mandalaTargetScale,
+        clearProps: "clipPath,willChange",
+      });
+      gsap.set(".mandala-outer-shift, .mandala-core-svg", {
         autoAlpha: 1,
         scale: 1,
         clearProps: "clipPath,willChange",
@@ -121,14 +132,16 @@ export function createMainPageAnimations(rootElement) {
       });
     }
 
-    if (nav) {
+    if (nav && !isMobileNav) {
       gsap.to(nav, {
-        paddingTop: "0.35rem",
-        paddingBottom: "0.35rem",
+        y: -2,
+        scale: 0.985,
+        transformOrigin: "top center",
         boxShadow: "0 14px 28px rgba(26,32,24,0.22)",
         background:
           "linear-gradient(180deg, rgba(69, 83, 67, 0.74) 0%, rgba(51, 62, 50, 0.46) 100%)",
         ease: "power2.out",
+        force3D: true,
         scrollTrigger: {
           trigger: hero,
           start: "top top",
@@ -138,12 +151,12 @@ export function createMainPageAnimations(rootElement) {
       });
     }
 
-    if (navBrandInner) {
+    if (navBrandInner && !isMobileNav) {
       gsap.to(navBrandInner, {
-        height: "4.2rem",
-        paddingLeft: "0.9rem",
-        paddingRight: "0.9rem",
+        scale: 0.82,
+        transformOrigin: "center center",
         ease: "power2.out",
+        force3D: true,
         scrollTrigger: {
           trigger: hero,
           start: "top top",
@@ -153,10 +166,12 @@ export function createMainPageAnimations(rootElement) {
       });
     }
 
-    if (navBrandImage) {
+    if (navBrandImage && !isMobileNav) {
       gsap.to(navBrandImage, {
-        width: "6.6rem",
+        scale: 0.82,
+        transformOrigin: "center center",
         ease: "power2.out",
+        force3D: true,
         scrollTrigger: {
           trigger: hero,
           start: "top top",
@@ -166,7 +181,7 @@ export function createMainPageAnimations(rootElement) {
       });
     }
 
-    if (navBrandMeta) {
+    if (navBrandMeta && !isMobileNav) {
       gsap.to(navBrandMeta, {
         scale: 0.92,
         transformOrigin: "left center",
@@ -181,7 +196,7 @@ export function createMainPageAnimations(rootElement) {
       });
     }
 
-    if (navLinks) {
+    if (navLinks && !isMobileNav) {
       gsap.to(navLinks, {
         scale: 0.92,
         transformOrigin: "center center",
@@ -195,15 +210,12 @@ export function createMainPageAnimations(rootElement) {
       });
     }
 
-    if (navCta) {
+    if (navCta && !isMobileNav) {
       gsap.to(navCta, {
-        paddingTop: "0.65rem",
-        paddingBottom: "0.65rem",
-        paddingLeft: "1.2rem",
-        paddingRight: "1.2rem",
         scale: 0.94,
         transformOrigin: "center center",
         ease: "power2.out",
+        force3D: true,
         scrollTrigger: {
           trigger: hero,
           start: "top top",
@@ -259,8 +271,8 @@ export function createMainPageAnimations(rootElement) {
     mandalaIntro
       .fromTo(
         ".mandala-wrap",
-        { autoAlpha: 0, scale: 1.3 },
-        { autoAlpha: 1, scale: 1.4, duration: 0.88, ease: "power2.out" },
+        { autoAlpha: 0, scale: mandalaStartScale },
+        { autoAlpha: 1, scale: mandalaTargetScale, duration: 0.88, ease: "power2.out" },
       )
       .to(
         ".mandala-outer-shift",
